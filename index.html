@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Doppler Effect</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Why do passing ambulances sound different?</h1>
+<h2>...and how does this reveal DARK ENERGY?</h2>
+
+<section>
+    <h2>1 Why does the siren change pitch?</h2>
+    <p>You might have noticed the sirens on ambulances change their pitch as the ambulance approaches and then passes you. But why is this?<br> Pitch is determined by the frequency of sound, i.e. how many waves of sound are emitted in one second. Ambulance sirens emit sound waves at a steady frequency, so then how does it sound higher when it approaches you?</p>
+    
+    <div class="sim-panel">
+        <canvas id="sourceCanvas" class="sim-canvas" width="1000" height="330" aria-label="Animation of an ambulance moving past a stationary listener, with expanding sound wavefronts"></canvas>
+
+    </div>
+    <div class="controls-grid">
+          <label for="sourceSpeed">
+            <span>Ambulance speed <strong id="sourceSpeedValue">80 km/h</strong></span>
+            <br>
+            <span>0 km/h</span><input id="sourceSpeed" type="range" min="0" max="200" value="80" step="5"><span>200 km/h</span>
+          </label>
+          <div class="button-row">
+            <button class="button button-primary" id="sourcePlay">Play simulation</button>
+            <button class="button button-secondary" id="sourceSound">Hear pitch shift</button>
+            <br><button id="sourceReset">Reset</button>
+          </div>
+        </div>
+        <div class="readouts">
+          <div><span>Emitted frequency </span><strong>800 Hz</strong></div>
+          <div><span>Observed frequency </span><strong id="approachHz">858 Hz</strong></div>
+    </div>
+
+    <h3>The waves bunch up in front.</h3>
+    <p>When it's moving, the ambulance emits each new wave from a slightly different position. When the ambulance moves towards you, successive waves emitted are closer together. So you as a stationary observer encounter more wavefronts each second, hence hearing a higher frequency, i.e. a higher pitch.</p>
+    <p>This is known as the <strong>Doppler effect.</strong></p>
+
+</section>
+
+<section>
+    <h2>2 What if YOU are the one moving?</h2>
+    <p>Now consider: the ambulance is parked with its siren on, and you're running past it. Will you still hear the pitch change? Make a guess, then press play.</p>
+
+    <div class="sim-panel">
+        <canvas id="observerCanvas" class="sim-canvas" width="1000" height="330" aria-label="Animation of a listener moving past a parked ambulance"></canvas>
+    </div>
+    <div class="controls-grid">
+        <label for="observerSpeed">
+            <span>Your speed <strong id="observerSpeedValue">80 km/h</strong></span><br>
+            <span>0 km/h</span><input id="observerSpeed" type="range" min="0" max="200" value="80" step="5"><span>200 km/h</span>
+        </label>
+        <div class="button-row">
+            <button id="observerPlay">Play simulation</button>
+            <button id="observerSound">Hear pitch shift</button>
+            <br><button id="observerReset">Reset</button>
+        </div>
+    </div>
+    <div class="readouts">
+        <div><span>Emitted frequency </span><strong>800 Hz</strong></div>
+        <div><span>Observed frequency </span><strong id="observerHz">852 Hz</strong></div>
+    </div>
+
+    <h3>The waves don't bunch up. You run into them.</h3>
+    <p>Observe the rings (the waves). They are evenly spaced on every side this time, because the ambulance isn't moving. However, how often you meet the waves changes. When you run towards the siren and you move into the oncoming waves, so more of them reach you each second (a higher frequency, and consequently a higher pitch!). Run away and each wave has to catch up with you, so you hear them at a slower rate. Watch the yellow flash to see each one hit.</p>
+
+    <h3>Same speed, different frequency?</h3>
+    <p>Set both simulations to 200 km/h. When the ambulance drives towards you, you hear about 955 Hz. When you drive towards the ambulance at the same speed, you hear about 930 Hz. But how? In both cases the gap between you is closing equally fast, so why don't the frequencies match?</p>
+    <p>The key here is that <strong>sound waves travel through air</strong>, which is a medium, and in that case, it matters who is moving through the air.</p>
+    <ul>
+        <li><strong>Ambulance moves:</strong> <u>the waves themselves are squashed</u>. Their speed stays at 343 m/s (the speed of sound) but the wavelength shrinks: f' = f × v / (v − v<sub>source</sub>)</li>
+        <li><strong>You move:</strong> the wavelength stays the same but <u>you meet the waves at a higher relative speed</u>: f' = f × (v + v<sub>you</sub>) / v</li>
+    </ul>
+    <p>But what about other waves, like light? Light from distant galaxies doesn't need air to travel through. So it does not matter which one of you is moving, just how fast the two of you are moving apart or together.</p>
+</section>
+
+<section>
+    <h2>3 What about light?</h2>
+    <p>Control both Earth and a distant galaxy. Can you find two different pairs of speeds that give exactly the same colour?</p>
+    <div class="sim-panel">
+        <canvas id="lightCanvas" class="sim-canvas" width="1000" height="220" aria-label="Earth and a galaxy with a light wave between them"></canvas>
+    </div>
+    <div class="controls-grid">
+        <label for="earthSpeed">Earth velocity (left / right)</label>
+        <input id="earthSpeed" type="range" min="-0.2" max="0.2" step="0.02" value="0"><br>
+        <label for="galaxySpeed">Galaxy velocity (left / right)</label>
+        <input id="galaxySpeed" type="range" min="-0.2" max="0.2" step="0.02" value="0.1">
+    </div>
+    <div class="readouts">
+        <div>Relative speed <strong id="relativeSpeed"></strong></div>
+        <div>Green light (530 nm) arrives as <strong id="observedNm"></strong></div>
+    </div>
+    <p>Only the <strong>relative</strong> velocity matters. Due to the same effect as earlier, moving apart stretches the light towards red (redshift). Moving together squashes it towards blue (blueshift). <br>(Though do note that at very high speeds Einstein's relativity changes how this is calculated)</p>
+</section>
+
+<section>
+    <h2>4 What are real galaxies doing?</h2>
+    <p>Hydrogen gives off a red light at exactly 656.3 nm. If that light arrives from a galaxy at a longer wavelength, the galaxy is moving away, and the size of the shift tells us how fast. Click <u>each</u> galaxy to measure it.</p>
+    <div class="button-row" id="galaxyButtons"></div>
+    <p id="galaxyInfo">Pick a galaxy.</p>
+    <div class="sim-panel">
+        <canvas id="hubbleCanvas" width="1000" height="390" style="width:100%"></canvas>
+    </div>
+    <p>Almost every galaxy is redshifted, and more distant ones are moving away from us faster. This is called <strong>Hubble's law</strong>. But does this mean that we are at the centre of the universe, with most galaxies moving away from us specifically?</p>
+</section>
+
+<section>
+    <h2>5 Plot twist: it's not actually the Doppler effect</h2>
+    <p>Everything so far was about things moving <u>through</u> space. However, with faraway galaxies, this isn't exactly what causes the redshift. It's <u>SPACE ITSELF EXPANDING</u>. Expanding into what? Well...it's not expanding into anything. The universe by definition is ALL there is. This part is a bit difficult to wrap your head around.</p>
+    <p>Drag the slider to stretch space and observe redshift occur. Then, click on any galaxy to make it your home.</p>
+    <div class="sim-panel">
+        <canvas id="expansionCanvas" width="1000" height="500" style="width:100%;display:block"></canvas>
+    </div>
+    <label for="stretch">Stretch space </label>
+    <input id="stretch" type="range" min="1" max="1.5" step="0.01" value="1">
+    <p id="stretchInfo"></p>
+    <p>Notice how whichever galaxy you pick, everyone else moves away from it, and the far ones move the most. So unfortunately no, we're not the centre of the universe :( </p>
+    <p>Look at the wave too. It's always 10 waves long, so when space stretches, each wave has to stretch with it. The light gets redder <em>on the way here</em>. That's called cosmological redshift.</p>
+</section>
+
+<section>
+    <h2>6 And it's speeding up??</h2>
+    <p>Gravity pulls things together, so you'd expect the expansion to be slowing down. And...it did! For the first few billion years after the big bang at least...</p>
+    <p>However, a nobel prize winning study found that the expansion has started <u>accelerating</u> in the last few billion years!</p>
+    <p>Whatever is causing it got named <strong>dark energy</strong>. It seems to be roughly 70% of everything in the universe, and we still don't know what it is. Some recent measurements even hint that it might be changing over time, but that isn't settled.</p>
+    <br><p>So next time an ambulance goes past, remember: the idea you just heard (waves getting squashed and stretched) is a first step towards how we found out that the universe is growing.</p>
+</section>
+
+<script src="js/expansion.js"></script>
+<script src="js/light.js"></script>
+<script src="js/hubble.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
